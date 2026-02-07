@@ -1,16 +1,53 @@
-# React + Vite
+# Lab 4.2 — Refactoring: Article Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Описание задания
+Данная лабораторная работа посвящена рефакторингу монолитного React-компонента
+в несколько переиспользуемых компонентов в соответствии с главой 5 учебника
+"React and React Native" (Sakhniuk & Boduch).
 
-Currently, two official plugins are available:
+Работа выполнена в два этапа:
+1. Создание монолитного компонента ArticleManager
+2. Рефакторинг в отдельные компоненты
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Структура компонентов
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### ArticleManager
+Главный компонент приложения.
+- Хранит состояние списка статей
+- Управляет добавлением и удалением статей
+- Передаёт данные и обработчики в дочерние компоненты
 
-## Expanding the ESLint configuration
+### AddArticle
+Компонент для добавления новой статьи.
+- Получает данные через props
+- Не содержит собственного состояния
+- Отвечает только за отображение формы
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### ArticleList
+Компонент списка статей.
+- Принимает массив статей через props
+- Отображает список ArticleItem
+
+### ArticleItem
+Компонент отдельной статьи.
+- Использует локальное состояние (useState)
+- Управляет открытием и закрытием summary
+- Реализует логику toggle внутри компонента
+
+---
+
+## Ключевые концепции
+- Рефакторинг монолитного компонента
+- Передача данных через props
+- Локальное состояние в дочернем компоненте
+- Переиспользуемые компоненты
+- Декларативный подход React
+
+---
+
+## Итог
+В результате работы монолитный компонент был успешно разбит
+на логически независимые и переиспользуемые компоненты,
+что улучшает читаемость, поддержку и масштабируемость кода.
