@@ -1,4 +1,6 @@
 import { useState } from "react";
+import AddArticle from "./AddArticle";
+import ArticleList from "./ArticleList";
 
 function ArticleManager() {
   const [articles, setArticles] = useState([]);
@@ -6,39 +8,40 @@ function ArticleManager() {
   const [summary, setSummary] = useState("");
 
   const addArticle = () => {
+    if (!title || !summary) return;
+
     setArticles([
       ...articles,
-      { id: Date.now(), title, summary, display: false },
+      {
+        id: Date.now(),
+        title,
+        summary,
+      },
     ]);
+
     setTitle("");
     setSummary("");
   };
 
+  const removeArticle = (id) => {
+    setArticles(articles.filter((article) => article.id !== id));
+  };
+
   return (
     <div>
-      <h1>Articles</h1>
+      <AddArticle
+        name="Articles"
+        title={title}
+        summary={summary}
+        onChangeTitle={(e) => setTitle(e.target.value)}
+        onChangeSummary={(e) => setSummary(e.target.value)}
+        onClickAdd={addArticle}
+      />
 
-      <input value={title} onChange={(e) => setTitle(e.target.value)} />
-      <input value={summary} onChange={(e) => setSummary(e.target.value)} />
-      <button onClick={addArticle}>Add</button>
-
-      <ul>
-        {articles.map((a) => (
-          <li key={a.id}>
-            <a
-              href={`#${a.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                a.display = !a.display;
-                setArticles([...articles]);
-              }}
-            >
-              {a.title}
-            </a>
-            {a.display && <p>{a.summary}</p>}
-          </li>
-        ))}
-      </ul>
+      <ArticleList
+        articles={articles}
+        onClickRemove={removeArticle}
+      />
     </div>
   );
 }
